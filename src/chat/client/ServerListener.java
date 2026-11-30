@@ -20,6 +20,9 @@ public class ServerListener extends Thread {
             while ((incomingMessage = in.readLine()) != null) {
                 System.out.println(incomingMessage);
             }
+
+            System.out.println("Dissconnected!");
+            System.exit(0);
    
         } catch (Exception e) {
             System.err.println(e);

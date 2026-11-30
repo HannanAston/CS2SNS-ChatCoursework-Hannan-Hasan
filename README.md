@@ -21,9 +21,9 @@ Members:
 Run from the project folder:
 
 ```
-javac -d bin src\chat\common\*.java src\chat\server\*.java src\chat\client\*.java
+javac -d bin src\chat\server\*.java src\chat\client\*.java
 ```
-Compiles server, client and common folder into the bin directory.
+Compiles server and client folders into the bin directory.
 
 ## How to run
 
@@ -39,7 +39,7 @@ Then start a client in a new terminal. Repeat for each extra user:
 java -cp bin chat.client.ChatClient
 ```
 
-The server listens on TCP port 5000. Press `Ctrl+C` to stop either program.
+The server listens on TCP port 2223. Press `Ctrl+C` to stop either program.
 
 ## How we work
 

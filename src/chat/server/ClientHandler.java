@@ -25,7 +25,7 @@ public class ClientHandler extends Thread {
                 if ((inputLine = in.readLine()) != null) {
 
                     if (inputLine.equals("QUIT")) {
-                        break;
+                        return;
                     }
 
                     String TempHolder = inputLine.trim();
@@ -42,7 +42,7 @@ public class ClientHandler extends Thread {
 
                     response = registry.join(TempHolder, this);
                     if (response == false) {
-                        out.println(username +  "is already taken, please try again!");
+                        out.println(TempHolder +  " is already taken, please try again!");
                     } else {
                         username = TempHolder;
                         out.println("Username accepted!");
