@@ -30,7 +30,10 @@ public class ChatClient {
             String userInput;
             while ((userInput = stdIn.readLine()) != null) {
                out.println(userInput);
-            }
+               if (userInput.equals("QUIT")) {
+                   break;
+                   }
+               }
         } catch (UnknownHostException e) {
             System.err.println("Don't know about host " + hostName);
             System.exit(1);
