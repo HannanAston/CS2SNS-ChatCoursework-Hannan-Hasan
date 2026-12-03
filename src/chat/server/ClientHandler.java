@@ -18,6 +18,7 @@ public class ClientHandler extends Thread {
         try {
             out = new PrintWriter(ClientSocket.getOutputStream(), true);                   
             BufferedReader in = new BufferedReader(new InputStreamReader(ClientSocket.getInputStream()));
+            out.println("Welcome to the chat, please enter a username: ");
             String inputLine;
 
             boolean response = false;
@@ -46,6 +47,7 @@ public class ClientHandler extends Thread {
                     } else {
                         username = TempHolder;
                         out.println("Username accepted!");
+                        out.println("Welcome " + username + "! :). To leave type: 'QUIT'");
                     }
                 } else {
                     return;
@@ -59,13 +61,14 @@ public class ClientHandler extends Thread {
                 }
 
                 if (inputLine.equals("QUIT")) {
+                	out.println(username + " has left the chat.");
                     break;
                 } else if (inputLine.length() > 250) {
                     out.println("Message limit (250 characters) reached!");
                     continue;
                 }
 
-                registry.broadcast(username + ": " + inputLine, this);
+                registry.broadcast(username + ": " + inputLine);
             }
 
         } catch (Exception e) {
