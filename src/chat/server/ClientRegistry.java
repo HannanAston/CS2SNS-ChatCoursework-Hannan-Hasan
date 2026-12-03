@@ -30,10 +30,4 @@ public class ClientRegistry {
             }
         }
     }
-    
-    public void broadcast(String message) {
-        for (ClientHandler cHandler : clients.values()) {
-            cHandler.send(message);
-        }
-    }
 }
