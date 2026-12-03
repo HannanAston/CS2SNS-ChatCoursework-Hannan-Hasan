@@ -68,7 +68,7 @@ public class ClientHandler extends Thread {
                     continue;
                 }
 
-                registry.broadcast(username + ": " + inputLine);
+                registry.broadcast(username + ": " + inputLine, this);
             }
 
         } catch (Exception e) {
