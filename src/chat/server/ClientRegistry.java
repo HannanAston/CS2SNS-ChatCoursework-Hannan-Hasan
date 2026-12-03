@@ -10,6 +10,7 @@ public class ClientRegistry {
         if (response != null) {
             return false;
         }
+        
         broadcast(username + " has joined the chat!", cHandler);
         return true;
     }
@@ -27,6 +28,12 @@ public class ClientRegistry {
             if (cHandler != sender) {
                 cHandler.send(message);
             }
+        }
+    }
+    
+    public void broadcast(String message) {
+        for (ClientHandler cHandler : clients.values()) {
+            cHandler.send(message);
         }
     }
 }
