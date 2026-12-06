@@ -7,7 +7,7 @@ import javax.net.ssl.SSLSocketFactory;
 
 public class ChatClient {
     public static void main(String[] args) throws IOException {
-        String hostName = "localhost";
+        String hostName = args.length > 0 ? args[0] : "localhost";
 
         System.setProperty("javax.net.ssl.trustStore", "certs/truststore.p12");
         System.setProperty("javax.net.ssl.trustStorePassword", "SNSproj123");

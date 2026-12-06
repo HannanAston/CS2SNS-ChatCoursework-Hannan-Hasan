@@ -21,6 +21,9 @@ public class ClientHandler extends Thread {
             String inputLine;
 
             boolean response = false;
+
+            out.println("Enter a username:");
+
             while (response == false) {
                 if ((inputLine = in.readLine()) != null) {
 
@@ -45,7 +48,7 @@ public class ClientHandler extends Thread {
                         out.println(TempHolder +  " is already taken, please try again!");
                     } else {
                         username = TempHolder;
-                        out.println("Username accepted!");
+                        out.println("Username accepted! You have joined the chat");
                     }
                 } else {
                     return;

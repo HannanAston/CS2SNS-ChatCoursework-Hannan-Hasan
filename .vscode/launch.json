@@ -1,0 +1,30 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "ChatClient",
+            "request": "launch",
+            "mainClass": "chat.client.ChatClient",
+            "args": "${command:SpecifyProgramArgs}",
+            "projectName": "CS2SNS-ChatCoursework-Hannan-Hasan_8ab0ac0d"
+        },
+        {
+            "type": "java",
+            "name": "ChatServer",
+            "request": "launch",
+            "mainClass": "chat.server.ChatServer",
+            "projectName": "CS2SNS-ChatCoursework-Hannan-Hasan_8ab0ac0d"
+        }
+    ]
+}
