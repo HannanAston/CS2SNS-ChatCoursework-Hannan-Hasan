@@ -1,23 +1,15 @@
 package chat.server;
 import java.net.*;
 
-import javax.net.ssl.SSLServerSocket;
-import javax.net.ssl.SSLServerSocketFactory;
-
 import java.io.*;
 
 public class ChatServer {
     public static void main(String[] args) throws IOException {
 
-        System.setProperty("javax.net.ssl.keyStore", "certs/server.p12");
-        System.setProperty("javax.net.ssl.keyStorePassword", "SNSproj123");
-
-        SSLServerSocketFactory factory = (SSLServerSocketFactory) SSLServerSocketFactory.getDefault();
-
         int portNumber = 2223;
         
         try (
-            SSLServerSocket serverSocket = (SSLServerSocket) factory.createServerSocket(portNumber);
+            ServerSocket serverSocket = new ServerSocket(portNumber);
         ) {
             ClientRegistry clientRegistry = new ClientRegistry();
             System.out.println("Server started on port " + portNumber);
