@@ -20,10 +20,11 @@ public class ChatServer {
             SSLServerSocket serverSocket = (SSLServerSocket) factory.createServerSocket(portNumber);
         ) {
             ClientRegistry clientRegistry = new ClientRegistry();
+            Users users = new Users("Storage/users.txt");
             System.out.println("Server started on port " + portNumber);
             while (true) {
                 Socket clientSocket = serverSocket.accept(); 
-                new ClientHandler(clientSocket, clientRegistry).start();   
+                new ClientHandler(clientSocket, clientRegistry, users).start();   
             }
 
         } catch (IOException e) {

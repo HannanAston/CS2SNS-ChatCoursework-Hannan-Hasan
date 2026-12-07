@@ -7,10 +7,12 @@ public class ClientHandler extends Thread {
     private PrintWriter out;
     private final ClientRegistry registry;
     private String username;
+    private Users users;
 
-    public ClientHandler(Socket ClientSocket, ClientRegistry registry) {
+    public ClientHandler(Socket ClientSocket, ClientRegistry registry, Users users) {
         this.ClientSocket = ClientSocket;
         this.registry = registry;
+        this.users = users;
     }
 
     @Override 
@@ -41,15 +43,61 @@ public class ClientHandler extends Thread {
                     } else if (TempHolder.contains(" ")) {
                         out.println("Username cannot contain a space! Please try again!");
                         continue;
+                    }  else if (TempHolder.contains(":")) {  
+                        out.println("cannot contain ':'. Enter username again!");
+                        continue;
+                    }
+
+                    if (users.exists(TempHolder)) {
+                        out.println("Enter password: ");
+                        String password = in.readLine();
+                        if (password == null) {
+                            return;
+                        } else if (!users.login(TempHolder, password)) {
+                            out.println("Incorrect password! Enter username again!");
+                            continue;
+                        }
+                    } else {
+                        out.println("Enter password at least 8 characters long!");
+                        String password1 = in.readLine();
+                        out.println("Confirm password");
+                        String password2 = in.readLine();
+
+                        if (password1.equals(password2)) {
+                            String password = password1;
+                            if (password.length() < 8) {
+                                out.println("Password must be at least 8 characters! Enter a username:");
+                                continue;
+                            }
+                            if (!users.register(TempHolder, password)) {
+                                out.println("Could not register. Try another username!");
+                                continue;
+                            }
+                            out.println("Registerd Successfully!");
+                        } else {
+                            out.println("Passwords do not match. Enter username again!");
+                            continue;
+                        }
                     }
 
                     response = registry.join(TempHolder, this);
+                    if (response == false) {
+                        out.println(TempHolder + " already logged in!");
+                    } else {
+                        username = TempHolder;
+                        out.println(username + " has joined the chat!");
+                    }
+
+
+                    // Commented out old authentication
+                    /*response = registry.join(TempHolder, this);
                     if (response == false) {
                         out.println(TempHolder +  " is already taken, please try again!");
                     } else {
                         username = TempHolder;
                         out.println("Username accepted! You have joined the chat");
-                    }
+                    } */
+
                 } else {
                     return;
                 }
