@@ -57,14 +57,14 @@ public class Users {
     }
 
     private static byte[] hash(String password, byte[] salt) {
-        PBEKeySpec PBEKeySpec = new PBEKeySpec(password.toCharArray(), salt, 600000, 256); //Options state to repeat hashe 600,000 times of 32 bytes using unique salt.
+        PBEKeySpec options = new PBEKeySpec(password.toCharArray(), salt, 600000, 256); //Options state to repeat hashe 600,000 times of 32 bytes using unique salt.
         try {
             SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256"); //Gets hashing alghortihm
-            return factory.generateSecret(PBEKeySpec).getEncoded(); //Generates hash with options specified eairler.
+            return factory.generateSecret(options).getEncoded(); //Generates hash with options specified eairler.
         } catch (GeneralSecurityException e) {
             throw new IllegalStateException("Password hashing unavailable", e);
         } finally {
-            PBEKeySpec.clearPassword();
+            options.clearPassword();
         }
     }
 

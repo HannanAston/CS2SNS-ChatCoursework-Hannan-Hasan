@@ -15,11 +15,11 @@ public class ChatClient {
 
         int portNumber = 2223;
 
-        SSLSocketFactory SSLClientSocketFactory = (SSLSocketFactory) SSLSocketFactory.getDefault();
+        SSLSocketFactory sslClientSocketFactory = (SSLSocketFactory) SSLSocketFactory.getDefault();
 
         //Creates a client socket and attemps connect to specified host on fixed port number 2223
         try (
-            SSLSocket clientSocket = (SSLSocket) SSLClientSocketFactory.createSocket(hostName, portNumber);
+            SSLSocket clientSocket = (SSLSocket) sslClientSocketFactory.createSocket(hostName, portNumber);
             PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true);
             BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in))
         ) {

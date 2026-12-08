@@ -3,10 +3,10 @@ import java.net.*;
 import java.io.*;
 
 public class ServerListener extends Thread {
-    private Socket ClientSocket;
+    private Socket clientSocket;
 
-    public ServerListener(Socket ClientSocket) {   
-      this.ClientSocket = ClientSocket;
+    public ServerListener(Socket clientSocket) {   
+      this.clientSocket = clientSocket;
     }
 
 
@@ -14,16 +14,14 @@ public class ServerListener extends Thread {
     @Override 
     public void run() {
         try (
-            final BufferedReader in = new BufferedReader(new InputStreamReader(ClientSocket.getInputStream()));
-
-            //final PrintWriter out = new PrintWriter(ClientSocket.getOutputStream(), true);  
+            final BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
         ) {
             String incomingMessage;
             while ((incomingMessage = in.readLine()) != null) {
                 System.out.println(incomingMessage);
             }
 
-            System.out.println("Dissconnected!");
+            System.out.println("Disconnected!");
             System.exit(0);
    
         } catch (Exception e) {
