@@ -1,7 +1,5 @@
 # CS2SNS Chat Coursework – Hannan & Hasan
 
-Description to do.
-
 Members: 
 
 - Abdul Hannan (240055257)
@@ -41,7 +39,17 @@ java -cp bin chat.client.ChatClient
 
 The server listens on TCP port 2223. Press `Ctrl+C` to stop either program.
 
-## How we work
+## Description
 
 - `main` always compiles and runs.
-- to be noted
+
+- Server lisens for connections on port 2223
+- Multiple clients can run using their own threads, cleint takes host IP as an argument on client launch. If left blank points to localhost.
+- In a terminal, a client can be launched using: java -cp bin chat.client.ChatClient [some ip address : localhost]
+
+- Users can login using username and password
+- Passwords are stored as hashes
+- Accounts are stored in Storeage/users.txt
+- All traffic between client and server is encrypted using TLS
+
+- type 'QUIT' to leave chat

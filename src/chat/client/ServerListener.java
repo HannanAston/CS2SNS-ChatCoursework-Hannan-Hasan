@@ -9,6 +9,8 @@ public class ServerListener extends Thread {
       this.ClientSocket = ClientSocket;
     }
 
+
+    //Overwrites threads super class run function
     @Override 
     public void run() {
         try (
